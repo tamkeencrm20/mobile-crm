@@ -1,0 +1,86 @@
+name: tamkeen_crm
+description: "Tamkeen Training Center CRM"
+publish_to: 'none'
+
+# Shown in the stores and in Settings. The build number is what Google Play
+# and App Store Connect order releases by, so it only ever goes up.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # --- state -------------------------------------------------------------
+  # Riverpod over Provider: a lead list, its filters and the auth session are
+  # read from many screens at once, and Riverpod lets each of those be a
+  # separate, individually testable unit rather than one widget-tree context.
+  flutter_riverpod: ^2.6.1
+
+  # --- network -----------------------------------------------------------
+  # Dio for its interceptors, which is how the web client refreshes an expired
+  # token transparently; the same behaviour is reproduced in api_client.dart.
+  dio: ^5.7.0
+  # Tokens are credentials, so they go in the platform keystore (Keychain on
+  # iOS, EncryptedSharedPreferences on Android), never in plain preferences.
+  flutter_secure_storage: ^9.2.2
+  socket_io_client: ^2.0.3+1
+
+  # --- navigation --------------------------------------------------------
+  go_router: ^14.6.2
+
+  # --- presentation ------------------------------------------------------
+  intl: ^0.20.1
+  fl_chart: ^0.69.2
+  # tel: links from a lead, and opening the web CRM for anything not ported.
+  url_launcher: ^6.3.1
+  cached_network_image: ^3.4.1
+
+  # --- files -------------------------------------------------------------
+  # Import reads a spreadsheet the user picks; export writes one and hands it
+  # to the system share sheet, which is the mobile equivalent of a download.
+  file_picker: ^8.1.6
+  excel: ^4.0.6
+  share_plus: ^10.1.3
+  path_provider: ^2.1.5
+
+  # --- misc --------------------------------------------------------------
+  package_info_plus: ^8.1.2
+  cupertino_icons: ^1.0.8
+  # Flutter 3.50 deprecated package:flutter/material.dart in favour of this.
+  # Adopted at the first file rather than later: every widget in the app
+  # imports it, and a late migration would touch all of them at once.
+  material_ui: ^1.11.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.2
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    # The very same translation files the web app ships, copied verbatim by
+    # tool/sync_i18n.sh. Re-translating 440 keys by hand would guarantee the
+    # two products drifted apart; this way a wording fix on the web reaches
+    # the app by re-running one script.
+    - assets/i18n/
+    - assets/images/
+
+  fonts:
+    # Cairo, the same face the website loads from Google Fonts, so the two
+    # products look like one product. This is the variable build: a single
+    # 586 KB file carrying every weight from 200 to 1000, instead of three
+    # separate static files at roughly that size each. Weights are selected
+    # in the theme with FontVariation('wght', …) rather than by shipping a
+    # file per weight, which also means no synthetic bolding — Arabic suffers
+    # badly from a faked bold.
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo.ttf
