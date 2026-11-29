@@ -55,6 +55,8 @@ dependencies:
   # Adopted at the first file rather than later: every widget in the app
   # imports it, and a late migration would touch all of them at once.
   material_ui: ^1.11.1
+  shared_preferences: ^2.5.6
+  cupertino_ui: ^1.1.7
 
 dev_dependencies:
   flutter_test:

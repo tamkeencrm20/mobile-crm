@@ -2,7 +2,8 @@
   "app": {
     "name": "Tamkeen CRM",
     "fullName": "Tamkeen Training Center",
-    "tagline": "Customer Relationship Management"
+    "tagline": "Customer Relationship Management",
+    "comingSoon": "This section is being built"
   },
   "common": {
     "save": "Save",
@@ -65,7 +66,11 @@
     "confirmPassword": "Confirm password",
     "passwordsDontMatch": "Passwords do not match",
     "passwordChanged": "Password changed, please sign in again",
-    "sessionExpired": "Your session expired, please sign in again"
+    "sessionExpired": "Your session expired, please sign in again",
+    "badCredentials": "That email or password is not right",
+    "emailInvalid": "Enter a valid email address",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -367,7 +372,8 @@
     "notFoundHint": "The link you followed is not available",
     "forbidden": "You do not have access",
     "goHome": "Back to dashboard",
-    "loadFailed": "Could not load the data"
+    "loadFailed": "Could not load the data",
+    "network": "Could not reach the server. Check your connection and try again."
   },
   "platform": {
     "meta": "Meta",
